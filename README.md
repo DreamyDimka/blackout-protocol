@@ -30,7 +30,7 @@ Install it from Chrome (⋮ → *Install app*) and it works with no internet or 
 
 ## Guide
 
-111 topics in 9 sections, each with a **No help coming** part for when nobody can be reached:
+121 topics in 9 sections, each with a **No help coming** part for when nobody can be reached:
 - First aid and a Health & 2nd aid section (wound closure, infection, dehydration, fever, medicines, babies, older adults)
 - Common over-the-counter medicine doses from Canadian labels
 - Blackout, winter storm, nuclear, cyber & war, fire & gas, survival skills, flood / heat / quake
@@ -50,6 +50,21 @@ Install it from Chrome (⋮ → *Install app*) and it works with no internet or 
 - Ultra saver mode (black and dim red) for maximum battery
 
 ## 📋 Update log
+
+**v2.9 (Dec 14, 2026)**
+
+- Tip of the day on the home screen: 120 short tips in English and French, each linked to its guide.
+- Survival quiz: The Test (5 questions), True or false (7) and a timed Quick challenge (10). Every answer explains why and links to the guide. Best scores are saved, and you can share your score.
+- 10 new guides (121 total): heating with a fireplace, outages in apartments and high-rises, storing and rotating water, car emergency kit, a go-bag for each person, phone and power bank plan, radio and walkie-talkie basics (FRS, GMRS, CB, ham calling frequencies, Baofeng UV-5R), securing the house before you leave, a five-day menu without power, and a night-time routine.
+- A "What's new" screen after updates, and a Google Play beta banner on the home screen.
+
+**v2.8 (Nov 23, 2026)**
+
+- Google Play version: the app installed from Google Play leaves out first-aid and medical content to follow Play policy. The website version keeps everything.
+
+**v2.7.1 (Nov 23, 2026)**
+
+- Fix for the phone power plan.
 
 **v2.7 (Nov 23, 2026)**
 
@@ -103,7 +118,7 @@ Install it from Chrome (⋮ → *Install app*) and it works with no internet or 
 
 ## 🚧 Updates on the way
 
-Coming next: phone-to-phone sharing, more regions beyond Québec, and a Google Play release. Installed copies update themselves the next time you open the app online.
+Coming next: the Google Play release (in review), phone-to-phone sharing, and more regions beyond Québec. Installed copies update themselves the next time you open the app online.
 
 Ideas or bugs? Open an issue on this repo.
 
