@@ -30,7 +30,7 @@ Install it from Chrome (⋮ → *Install app*) and it works with no internet or 
 
 ## Guide
 
-121 topics in 9 sections, each with a **No help coming** part for when nobody can be reached:
+126 topics in 9 sections, each with a **No help coming** part for when nobody can be reached:
 - First aid and a Health & 2nd aid section (wound closure, infection, dehydration, fever, medicines, babies, older adults)
 - Common over-the-counter medicine doses from Canadian labels
 - Blackout, winter storm, nuclear, cyber & war, fire & gas, survival skills, flood / heat / quake
@@ -50,6 +50,14 @@ Install it from Chrome (⋮ → *Install app*) and it works with no internet or 
 - Ultra saver mode (black and dim red) for maximum battery
 
 ## 📋 Update log
+
+**v3.0 (Dec 31, 2026)**
+
+- **Works worldwide.** New Region setting: Québec, the rest of Canada, the United States, the United Kingdom, Europe or another country. Emergency numbers, helplines, poison control, contacts and radio info follow your region. The app guesses it on first launch.
+- Temperatures in °F for the United States.
+- 5 new guides (126 total): hurricanes and tropical storms, getting out ahead of a wildfire, no tap water for days, a disaster while travelling, and rolling or planned blackouts.
+- 22 new tips and 11 new quiz questions that apply everywhere.
+- Send feedback straight from Settings. Thank you to our testers in Canada, Greece and Germany.
 
 **v2.9 (Dec 14, 2026)**
 
@@ -118,7 +126,7 @@ Install it from Chrome (⋮ → *Install app*) and it works with no internet or 
 
 ## 🚧 Updates on the way
 
-Coming next: the Google Play release (in review), phone-to-phone sharing, and more regions beyond Québec. Installed copies update themselves the next time you open the app online.
+Coming next: the Google Play release, phone-to-phone sharing, and more local detail for each region. Installed copies update themselves the next time you open the app online.
 
 Ideas or bugs? Open an issue on this repo.
 
