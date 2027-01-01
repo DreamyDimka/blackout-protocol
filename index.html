@@ -648,6 +648,18 @@ body.ts2 .v,body.ts2 .sh{zoom:1.25}
 .sh{border-top:0!important}
 .badge{white-space:nowrap}
 .num a{font-size:19px!important}
+.lhero::before{display:none!important}
+.lhero .clock,.clock{font:700 46px/1 'Barlow Condensed',Barlow,sans-serif!important;color:var(--ink)!important;text-shadow:none!important;letter-spacing:.5px}
+.lhero .trk i{background:var(--g)!important}
+.nowl{font:600 15px Barlow,sans-serif!important}
+.svn{font:700 44px/1 'Barlow Condensed',Barlow,sans-serif!important}
+.svm{font-size:15px}
+.svt b{white-space:nowrap}
+.svx{margin-top:4px}
+.num>span{min-width:0;flex:1 1 auto}
+.num a{flex:none}
+.svx summary{cursor:pointer;color:var(--dim);font:600 15px Barlow,sans-serif;min-height:44px;display:flex;align-items:center}
+.emh{margin-top:2px}
 .sh .card h2{font:600 13px/1.2 Barlow,sans-serif!important;letter-spacing:.08em!important;color:var(--dim)!important;text-transform:uppercase!important}
 </style>
 </head>
@@ -1632,9 +1644,9 @@ const svD=d=>d<1?Math.round(d*24)+' h':(d>=100?Math.round(d):+d.toFixed(1))+' d'
 function svList(){return S.svx.length?S.svx.map((x,i)=>`<div class="num svl"><span><b>${x.k==='w'?'💧':x.k==='h'?'🔥':'🥫'} ${x.c} × ${esc(x.n)}</b><span class="nt" style="display:block">${x.k==='w'?+(x.c*x.s).toFixed(1)+' L':x.k==='h'?Math.round(x.c*x.s).toLocaleString()+' BTU · '+Math.round(x.c*x.s/(+S.cv.btu||9000))+' h of heat':Math.round(x.c*x.s).toLocaleString()+' kcal'}</span></span><button class="ib" data-act="svdel" data-i="${i}" aria-label="Remove ${esc(x.n)}">✕</button></div>`).join(''):''}
 function svBody(){const v=svData(),c=v.core,msg=!c?'Add water and food to see your time.':c<3?'Under 72 hours. Get to 3 days first.':c<14?'Good start. Aim for 14 days.':'Two weeks covered. Keep it rotated.';
   return `<div class="svh"><div><span class="svn" style="color:${svCol(c)}">${c?svD(c):'—'}</span><span class="sm dim">${v.P} ${v.P===1?'person':'people'}${v.lim?' · '+v.lim:''}</span></div><span class="svm">${esc(msg)}</span></div><div class="svt" aria-hidden="true"><i style="width:${Math.min(c/14,1)*100}%;background:${svCol(c)}"></i><b style="left:${3/14*100}%">3 d</b><b style="left:100%">14 d</b></div>${c?`<p class="sm" style="margin:10px 0 0">Stretch mode (half water, half meals): <b style="color:${svCol(v.st)}">${svD(v.st)}</b></p>`:''}
-  ${v.r.map(([i,n,d,no])=>`<div class="num"><span><b>${i} ${esc(n)}</b><span class="nt" style="display:block">${esc(no)}</span><span class="trk thin"><i style="width:${d==null?0:Math.min(d/14,1)*100}%;background:${svCol(d)}"></i></span></span><span class="ro" style="color:${svCol(d)}">${d==null?'—':`<b>${svD(d)}</b>`}</span></div>`).join('')}
+  <details class="svx"><summary data-notr>${L2('See the breakdown','Voir le détail')}</summary>${v.r.map(([i,n,d,no])=>`<div class="num"><span><b>${i} ${esc(n)}</b><span class="nt" style="display:block">${esc(no)}</span><span class="trk thin"><i style="width:${d==null?0:Math.min(d/14,1)*100}%;background:${svCol(d)}"></i></span></span><span class="ro" style="color:${svCol(d)}">${d==null?'—':`<b>${svD(d)}</b>`}</span></div>`).join('')}
   ${c&&c<14?`<p class="sm" style="margin:12px 0 0"><b>To reach 14 days:</b> ${[v.nw?`+${v.nw} L water`:'',v.nf?`+${Math.round(v.nf).toLocaleString()} kcal of food (about ${Math.ceil(v.nf/400)} cans of stew)`:''].filter(Boolean).join(', ')||'You are there.'}</p>`:''}
-  <p class="sm dim" style="margin:8px 0 0">Needs: ${v.nd.kc.toLocaleString()} kcal and ${v.nd.w} L a day${v.nd.ag?`, from ${v.nd.ag} age${v.nd.ag>1?'s':''} on medical cards`:'. Add ages on '+(PLAY?'people':'medical')+' cards (Plan) to make it exact'}.${v.tank?' Not counted: about 150 L in the hot water tank.':''}${v.clean?' You can treat more water from snow, rain or a stream.':''}</p>
+  <p class="sm dim" style="margin:8px 0 0">Needs: ${v.nd.kc.toLocaleString()} kcal and ${v.nd.w} L a day${v.nd.ag?`, from ${v.nd.ag} age${v.nd.ag>1?'s':''} on medical cards`:'. Add ages on '+(PLAY?'people':'medical')+' cards (Plan) to make it exact'}.${v.tank?' Not counted: about 150 L in the hot water tank.':''}${v.clean?' You can treat more water from snow, rain or a stream.':''}</p></details>
   <button class="btn wide" data-act="svopen" style="margin-top:12px">+ Add supplies</button>${S.svx.length?`<h3 style="margin:16px 0 4px">Added supplies</h3>${svList()}`:''}`}
 function svCard(){return `<section class="card sv"><h2>Survival timer</h2><p class="sm dim" style="margin:0 0 4px">Counted from your kit plus anything you add.</p><div id="svr">${svBody()}</div></section>`}
 function svRef(){const e=document.getElementById('svr');if(e)e.innerHTML=svBody();const p=document.getElementById('svp');if(p)p.textContent=S.people;if(fmK==='sv'){const l=document.getElementById('svfl');if(l)l.innerHTML=svList()}}
@@ -2035,10 +2047,11 @@ const GDROP=new Set(['Recovery position','Splints and slings']);
 function gPic(g){if(!g)return'';if(GPl!==LG){GPl=LG;GPc=gpBuild()}const k=g.e||g.t,p=GPc[k],cr=GPt(' · public domain',' · domaine public');const im=(GIM[k]||[]).map(([id,c,e,f])=>`<figure class="gp gpx" data-notr><img class="gpi" src="${GI[id]}" alt="${GPt(e,f)}" loading="lazy" decoding="async"><figcaption>${GPt(e,f)}<span class="gpc">${GPt('Image','Image')}: ${c}${/CC0/.test(c)?'':cr}</span></figcaption></figure>`).join('');return im+(p&&!GDROP.has(k)?`<figure class="gp" data-notr>${p[0]()}<figcaption>${p[1]}</figcaption></figure>`:'')}
 
 const accCard=(g,key,tag)=>{const o=!!S.go[key];return `<section class="card acc${o?' open':''}"><button class="ch" data-act="g" data-k="${key}" aria-expanded="${o}"><span>${tag?`<span class="tag">${tag}</span>`:''}<h3>${g.t}</h3><span class="sm dim">${g.k}</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>${o?`<div class="gb">${gPic(g)}${g.b}</div>`:''}</section>`};
+let gAll={};
 function guideList(){
   const q=S.gq.trim().toLowerCase();
   if(q){const r=[];GT.forEach(([k,l])=>G[k].forEach((g,i)=>{if((g.t+' '+g.k+' '+strip(g.b)).toLowerCase().includes(q))r.push(accCard(g,k+i,l))}));return r.length?`<p class="sm dim">${r.length} topic${r.length>1?'s':''} found</p>`+r.join(''):'<p class="dim">Nothing matches that search.</p>'}
-  return `${PLAY?'':`<h2 class="emh">Emergency: tap for steps</h2>${emgGrid()}`}<div class="chips hs" role="group" aria-label="Scenario">${GT.map(([k,l])=>`<button data-act="gs" data-s="${k}" aria-pressed="${S.gs===k}">${l}</button>`).join('')}</div>`+G[S.gs].map((g,i)=>accCard(g,S.gs+i)).join('');
+  return `${PLAY?'':`<h2 class="emh">Emergency: tap for steps</h2>${emgGrid()}`}<div class="chips hs" role="group" aria-label="Scenario">${GT.map(([k,l])=>`<button data-act="gs" data-s="${k}" aria-pressed="${S.gs===k}">${l}</button>`).join('')}</div>`+(()=>{const L=G[S.gs],all=gAll[S.gs]||L.length<=7,sh=all?L:L.slice(0,6);return sh.map((g,i)=>accCard(g,S.gs+i)).join('')+(all?'':`<button class="btn ghost wide" data-act="gall"><span data-notr>${L2('Show all '+L.length+' guides','Voir les '+L.length+' guides')}</span></button>`)})();
 }
 const rGuide=()=>`${qzCard()}<input type="search" id="gq" placeholder="Search the whole guide" aria-label="Search the guide" value="${esc(S.gq)}" style="margin-bottom:12px"><div id="gl">${guideList()}</div><p class="sm dim foot">General information, not medical or professional advice. Always follow local authorities first, and call 911 in an emergency.</p>`;
 
@@ -2732,6 +2745,7 @@ document.addEventListener('click',e=>{if(e.target&&(e.target.id==='sheet'||e.tar
   if(a==='reset'){if(!resetArm){resetArm=true;render();return}S.done={};logAdd('Kit checklist reset');resetArm=false;save();render();toast('All supplies unchecked');return}
   if(a==='bo-start'){S.bo=Date.now();endArm=false;logAdd('EMERGENCY STARTED. Blackout clock running.','em');save();render();return}
   if(a==='bo-end'){if(!endArm){endArm=true;render();return}logAdd('All clear. Lockdown ended after '+dur(Date.now()-S.bo)+'.','em');S.bo=null;S.mode='prep';S.acts={};S.skp={};endArm=false;save();render();toast('Blackout clock stopped');return}
+  if(a==='gall'){gAll[S.gs]=1;$('gl').innerHTML=guideList();return}
   if(a==='gs'){S.gs=b.dataset.s;save();$('gl').innerHTML=guideList();anim($('gl'));return}
   if(a==='g'){const k=b.dataset.k;S.go[k]=!S.go[k];save();$('gl').innerHTML=guideList();if(S.go[k]&&!noA()){const sc=d0.querySelector(`#gl [data-k="${k}"]`);if(sc)sc.closest('section').classList.add('pop')}return}
   if(a==='pp'){S.people=Math.min(20,Math.max(1,S.people+(+b.dataset.d)));save();if(tab==='status'){render();return}const pv=$('pv');if(pv)pv.textContent=S.people;const rc=$('rc');if(rc)rc.innerHTML=calc();hdr();return}
