@@ -51,6 +51,19 @@ Install it from Chrome (⋮ → *Install app*) and it works with no internet or 
 
 ## 📋 Update log
 
+**v3.1 (Jan 1, 2027)**
+
+- **New, calmer look, built from tester feedback.** Fewer buttons, no looping animations, one main button per screen.
+- Status shows only what matters now: your essentials, the lockdown button, the next 3 tasks and the tip of the day.
+- Tools and Plan open as simple menus. SOS light and flashlight are one tap away.
+- **Lockdown, step by step:** one task at a time, with a big Done button.
+- **Emergency numbers on every screen:** the phone icon at the top.
+- New first-launch setup (region, household size, your first 3 supplies) and a text size setting.
+
+**v3.0.1 (Dec 31, 2026)**
+
+- The "What's new" popup now stays open until you close it.
+
 **v3.0 (Dec 31, 2026)**
 
 - **Works worldwide.** New Region setting: Québec, the rest of Canada, the United States, the United Kingdom, Europe or another country. Emergency numbers, helplines, poison control, contacts and radio info follow your region. The app guesses it on first launch.
